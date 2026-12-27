@@ -16,41 +16,23 @@
 > **Eww is gone.** The bar, dock, start menu, dashboard, notifications, launcher, and lock screen now run on
 > **[Yazna](https://github.com/MDiaznf23/yazna)**, one small program written in C and Lua. Rofi, Dunst, and i3lock are no longer needed.
 >
+> The Eww version is still here, in the [`eww-version`](https://github.com/MDiaznf23/simple-autoricing-i3wm-dotfiles/tree/eww-version) tag.
+>
 > Coming from the Eww version? Your `config-dotfiles` still works, and the dock imports its apps from the old `~/.config/eww/apps.json` the first time it runs.
-
----
-
-## DEMO VIDEO
-
-https://github.com/user-attachments/assets/f52d2bca-540a-45a8-8b81-4ce3fa77b193
 
 ---
 
 ## Screenshots
 
-**Clean Desktop**
+Six wallpapers, one desktop. Every color follows the image.
 
-![Clean Desktop](./Screenshot/clean-1.png)
+![Capsules that open one by one, each showing the desktop in the colors of its wallpaper](./Screenshot/showcase.webp)
 
-**Busy Desktop**
+**Every wallpaper, its colors, and the desktop you get**
 
-![Busy Desktop](./Screenshot/busy-1.png)
+![Start menu, launcher, controls, settings, wallpaper picker, and shortcuts, each with its own wallpaper](./Screenshot/gallery.png)
 
-**Minimalist Desktop**
-
-![Minimalist Desktop](./Screenshot/minimal-1.png)
-
-**Daily Desktop**
-
-![Daily Desktop](./Screenshot/aurora-1.png)
-
-**Colorful Desktop**
-
-![Colorful Desktop](./Screenshot/field.png)
-
-**Wonderful Desktop**
-
-![Wonderful Desktop](./Screenshot/bali-1.png)
+Make the same pictures with your own wallpapers: `Screenshot/showcase.sh first.jpg second.png`
 
 ---
 
