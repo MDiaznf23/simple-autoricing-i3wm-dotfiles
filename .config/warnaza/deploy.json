@@ -1,0 +1,7 @@
+{
+  "deployments": [
+    { "source": "qt5ct.conf", "destination": "~/.config/qt5ct/style-colors.conf" },
+    { "source": "qt6ct.conf", "destination": "~/.config/qt6ct/style-colors.conf" },
+    { "source": "colors.json", "destination": "~/.cache/yazna/colors.json" }
+  ]
+}

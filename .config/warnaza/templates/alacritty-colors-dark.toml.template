@@ -1,0 +1,23 @@
+[colors.primary]
+background = "{{dark0}}"
+foreground = "{{light5}}"
+
+[colors.normal]
+black = "{{dark3}}"
+red = "{{mid5}}"
+green = "{{mid3}}"
+yellow = "{{mid7}}"
+blue = "{{mid4}}"
+magenta = "{{mid9}}"
+cyan = "{{mid6}}"
+white = "{{light3}}"
+
+[colors.bright]
+black = "{{mid1}}"
+red = "{{mid6}}"
+green = "{{mid4}}"
+yellow = "{{mid8}}"
+blue = "{{mid5}}"
+magenta = "{{mid10}}"
+cyan = "{{mid7}}"
+white = "{{light7}}"

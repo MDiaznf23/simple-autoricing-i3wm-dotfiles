@@ -25,8 +25,8 @@
       "destination": "~/.config/kdeglobals"
     },
     {
-      "source": "colors.scss",
-      "destination": "~/.config/eww/colors.scss"
+      "source": "colors.json",
+      "destination": "~/.cache/yazna/colors.json"
     }
   ]
 }

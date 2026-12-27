@@ -174,3 +174,10 @@ XClock*secondColor: rgba:{{m3secondary}}ff
 *.wallpaper:    {{wallpaper_path}}
 *.mode:         {{mode}}
 *.sourceColor:  {{source_color}}
+
+! ============================================================================
+! I3 WINDOW BORDERS (i3 needs the full name, "*.m3primary" does not match)
+! ============================================================================
+i3wm.m3primary:          {{m3primary}}
+i3wm.m3outlineVariant:   {{m3outlineVariant}}
+i3wm.m3onSurfaceVariant: {{m3onSurfaceVariant}}

@@ -12,3 +12,13 @@ Thumbs.db
 # Backup directories
 *_backup_*/
 backup_*/
+
+# Created while the desktop runs
+.config/i3/config.bak
+.config/m3-colors/current*
+.config/m3-colors/last-session
+.config/m3-colors/output/
+.config/warnaza/current*
+.config/warnaza/last-session
+.config/warnaza/output/
+.config/warnaza/sample/

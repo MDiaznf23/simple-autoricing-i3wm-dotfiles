@@ -12,24 +12,11 @@
 
 ---
 
-> [!WARNING]
-> **MAINTENANCE MODE — LIMITED UPDATES**
+> [!NOTE]
+> **Eww is gone.** The bar, dock, start menu, dashboard, notifications, launcher, and lock screen now run on
+> **[Yazna](https://github.com/MDiaznf23/yazna)**, one small program written in C and Lua. Rofi, Dunst, and i3lock are no longer needed.
 >
-> This project currently uses **[Eww](https://github.com/elkowar/eww)** as its bar/widget framework.
-> Eww has been effectively **abandoned** — no meaningful updates in years, and accumulated bugs with no fixes upstream.
->
-> Because of this, **active development on this repo is paused** until a replacement is ready.
->
-> **What this means for you:**
-> - The dotfiles still work as-is for most setups
-> - Bug reports related to Eww may not be fixable on this end
-> - No new features will be added in the meantime
->
-> **What's coming:**
-> A complete rewrite is in progress using a custom bar/widget framework (currently in development).
-> When ready, this repo will be updated or a new repo will be linked here.
->
-> Watch/star this repo to get notified. Thank you for 100+ stars ⭐
+> Coming from the Eww version? Your `config-dotfiles` still works, and the dock imports its apps from the old `~/.config/eww/apps.json` the first time it runs.
 
 ---
 
@@ -51,7 +38,7 @@ https://github.com/user-attachments/assets/f52d2bca-540a-45a8-8b81-4ce3fa77b193
 
 **Minimalist Desktop**
 
-![Rofi Launcher](./Screenshot/minimal-1.png)
+![Minimalist Desktop](./Screenshot/minimal-1.png)
 
 **Daily Desktop**
 
@@ -70,13 +57,14 @@ https://github.com/user-attachments/assets/f52d2bca-540a-45a8-8b81-4ce3fa77b193
 ## Features
 
 - **Auto Material 3 Theming** - Colors extracted from wallpapers via m3wal
+- **Pixel Colors** - Or use only colors that really exist in the image, via warnaza
 - **Lightweight** - Minimal resources, fast performance
-- **Complete Setup** - i3wm, Eww, Alacritty, Fish, Rofi, all themed
+- **Complete Setup** - i3wm, Yazna, Alacritty, Fish, all themed
 - **One-Click Install** - Automated with backup
-- **Robust System Info** - CPU, RAM, disk read directly from `/proc` and `free -k`, no dependency on `top` output format
-- **Universal Hardware Detection** - WiFi, battery, AC adapter auto-detected via glob patterns, works with any naming convention
-- **Persistent Workspaces** - Visual-only in Eww bar, does not modify i3 behavior
-- **Config GUI** - Eww widget to configure `MAX_WORKSPACES`, `ICON_THEME`, `DOCK_ENABLED`, etc. without editing files manually
+- **System Info** - CPU, RAM, disk, and hardware details in the dashboard
+- **Persistent Workspaces** - Always visible in the bar, does not modify i3 behavior
+- **Settings** - Four bar styles, drag-and-drop bar modules, dock position and size, color engine and variants, clock format, corner radius for panels and windows, icon theme, and more
+- **Shortcut Editor** - Add, change, or remove i3 shortcuts from Settings, checked by i3 before they are saved
 - **Integrated Dock & Start Menu** - Bottom dock linked to start menu, manage dock apps without touching config files
 
 ---
@@ -86,13 +74,11 @@ https://github.com/user-attachments/assets/f52d2bca-540a-45a8-8b81-4ce3fa77b193
 | Component     | App       |
 | :------------ | :-------- |
 | WM            | i3-wm     |
-| Bar           | Eww ⚠️ (see notice above) |
-| Theming       | m3wal     |
+| Bar, dock, popups | [Yazna](https://github.com/MDiaznf23/yazna) |
+| Theming       | m3wal, warnaza |
 | Compositor    | Picom     |
 | Terminal      | Alacritty |
 | Shell         | Fish      |
-| Launcher      | Rofi      |
-| Notifications | Dunst     |
 
 ---
 
@@ -108,12 +94,14 @@ chmod +x install.sh
 **Script will:**
 
 - Install all packages (repos + AUR)
-- Backup existing configs to `~/dotfiles_backup_YYYYMMDD_HHMMSS`
+- Keep every file it replaces in `~/dotfiles_backup_YYYYMMDD_HHMMSS`
 - Install yay if needed
-- Install m3wal via aur (you can use pipx if you want)
+- Install Yazna, m3wal, and warnaza from the AUR
 - Copy all dotfiles
 - Set Fish as default shell
 - Apply initial theme
+
+Running it again later is safe: your theme, `pengaturan.lua`, and profile picture stay as they are.
 
 **Then:** Logout → Select i3 → Login
 
@@ -127,12 +115,15 @@ chmod +x install.sh
 | :------------------ | :--------------- |
 | `Super + Enter`     | Terminal         |
 | `Super + Shift + q` | Close window     |
-| `Super + h/j`       | Focus            |
+| `Super + arrows`    | Focus            |
 | `Super + 1-9`       | Workspace        |
 | `Super + d`         | Launcher         |
-| `Super + Shift + r` | Reload i3        |
-| `Super + Shift + h` | Move window      |
+| `Super + Shift + r` | Restart i3       |
+| `Super + Shift + h` | Show all shortcuts |
 | `Super + Shift + b` | Change wallpaper |
+| `Super + Shift + e` | Power menu |
+| `Super + l`         | Lock screen |
+| `Ctrl + Super + ←/→` | Previous / next workspace |
 
 ### Theming
 
@@ -157,6 +148,20 @@ m3wal wallpaper.jpg --full  # auto-detect (recommended)
 ---
 
 ## Configuration
+
+### Color Engine
+
+Pick m3wal or warnaza in **Settings > Appearance**. The wallpaper picker and the next login keep using the one you chose. From a terminal:
+
+```bash
+warnaza /path/to/wallpaper.jpg
+```
+
+Its config, templates, and hooks are in `~/.config/warnaza/`.
+
+### Shortcuts
+
+Open **Settings > Shortcuts**, or press `Super + Shift + h` and click a shortcut. Changes go to `~/.config/i3/config`, and the previous version stays in `config.bak`.
 
 ### m3wal Config
 
@@ -226,13 +231,13 @@ scripts = reload-apps.sh
 ```
 ~/.config/
 ├── i3/           # Window manager
-├── eww/          # Bar & widgets
+│   └── yazna/         # Bar, dock, popups, lock screen
 ├── alacritty/    # Terminal
-├── rofi/         # Launcher
 ├── m3-colors/    # Theming
 │   ├── templates/     # Color templates
 │   ├── hooks/         # Scripts
 │   └── deploy.json    # Deployment
+├── warnaza/      # Theming (pixel engine)
 └── fish/         # Shell
 
 ~/.local/bin/     # Scripts
@@ -241,26 +246,23 @@ scripts = reload-apps.sh
 
 ---
 
-## What's New
+## Customizing the desktop
 
-### Robust System Info
+Everything lives in `~/.config/i3/yazna/`. Save a file and Yazna reloads by itself. If there is an error, the previous version keeps running.
 
-- **CPU Usage** — reads `/proc/stat` twice and calculates the diff, instead of parsing `top` output
-- **CPU Temp** — priority order: hwmon with label → `thermal_zone` filtered by type (`x86_pkg_temp`/`acpitz`), not blindly using `zone0`
-- **RAM** — uses `free -k` (pure kilobytes), human-readable format calculated manually without `sed 's/i//g'`
+| File | What it does |
+|---|---|
+| `pengaturan.lua` | City for the weather, wallpaper folder, starting dock apps. **Start here** |
+| `ui.lua` | The design: colors, corner radius, buttons. Change it here and every panel follows |
+| `bar.lua`, `dock.lua` | The bar and the dock |
+| `panel/` | One file per popup |
 
-### Universal Hardware Detection
-
-- **WiFi** — loops through `/sys/class/net/*/wireless/`, auto-detects `wlan0`, `wlp2s0`, `wlpXsY`, and any other name
-- **Battery** — globs `BAT*`, `BATT*`, `battery*`, picks the first one with a `capacity` file
-- **AC Adapter** — globs `ADP*`, `AC*`, `ACAD*`, works across different laptop models
-
-### Eww Extras
-
-- **Persistent Workspaces** — workspace indicator always visible in the bar, visual-only, no i3 config changes
-- **Config GUI** — widget to edit `config-dotfiles` (`MAX_WORKSPACES`, `ICON_THEME`, `DOCK_ENABLED`, `MAX_DOCK_APPS`) directly from the desktop
-- **Bottom Dock** — app launcher dock at the bottom of the screen, built with Eww
-- **Start Menu** — application menu integrated with the dock; add or remove dock apps directly from the menu without editing any config file
+- **Start menu**: right-click an app to add it to your favorites or to the dock.
+- **Dock**: hides while a window is open, touch the screen edge to bring it back. Right-click an icon for more.
+- **Settings**: the gear in the start menu, or `yazna msg settings`.
+  - **Bar**: Islands, Full, Floating, or Classic (the original look), at the top or bottom. Drag modules between left, center, right, and hidden. Every style keeps its own layout.
+  - **Dock**: attached or floating, left, bottom, or right edge, three sizes, and the order of your apps.
+- **Lock screen**: uses your login password. Keep another TTY ready (`Ctrl+Alt+F2`) the first time you try it.
 
 ---
 
@@ -312,6 +314,7 @@ m3wal $(find ~/Pictures/Wallpapers -type f | shuf -n1) --full
 
 - [GitHub Issues](https://github.com/MDiaznf23/simple-autoricing-i3wm-dotfiles/issues)
 - [m3wal](https://github.com/MDiaznf23/m3wal)
+- [warnaza](https://github.com/MDiaznf23/warnaza)
 - [Arch Wiki - i3](https://wiki.archlinux.org/title/I3)
 
 ---

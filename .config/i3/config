@@ -8,8 +8,8 @@ set $thick 2
 # DEFAULT BORDER
 for_window [class="^.*"] border pixel $thick
 for_window [title="^.*"] border pixel $thick
-for_window [class="Eww"] border none
 for_window [class="conky"] border none
+for_window [class="yazna-settings"] floating enable, move position center
 
 # APPLICATION BORDERS
 for_window [class="Emacs"] border pixel $thick
@@ -52,39 +52,25 @@ client.background       $bg
 
 gaps inner 10
 gaps outer 0 
-gaps top 37   
+gaps top 0
 gaps bottom 0
 
-# PROTIP: You can also dynamically set dmenu's colors this way:
-bindsym $mod+d exec ~/.config/rofi/launchers/type-6/launcher.sh
+# Launcher
+bindsym $mod+d exec --no-startup-id yazna msg launcher
 
 # Show Keybindings Help
-bindsym $mod+Shift+h exec ~/.config/i3/i3-help.sh
+bindsym $mod+Shift+h exec --no-startup-id yazna msg help
 
 # Workspace cycling with looping
-bindsym Ctrl+Mod4+Right exec --no-startup-id ~/.config/Scripts/ws_cycle.py next
-bindsym Ctrl+Mod4+Left exec --no-startup-id ~/.config/Scripts/ws_cycle.py prev
+bindsym Ctrl+Mod4+Right exec --no-startup-id yazna msg workspace next
+bindsym Ctrl+Mod4+Left exec --no-startup-id yazna msg workspace prev
 
 # Locker
 bindsym $mod+l exec --no-startup-id lock
 
-# Pulse Audio controls
-bindsym XF86AudioRaiseVolume exec --no-startup-id pamixer -i 1 --set-limit 100 && ~/.config/eww/scripts/volume-popup.sh
-bindsym XF86AudioLowerVolume exec --no-startup-id pamixer -d 1 && ~/.config/eww/scripts/volume-popup.sh
-bindsym XF86AudioMute exec --no-startup-id pamixer -t && ~/.config/eww/scripts/volume-popup.sh
-bindsym XF86AudioPause exec --no-startup-id playerctl play-pause
-bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
-bindsym XF86AudioNext exec --no-startup-id playerctl next
-bindsym XF86AudioPrev exec --no-startup-id playerctl previous
-bindsym XF86AudioStop exec --no-startup-id playerctl stop
+# Volume, brightness, and media keys are handled by Yazna (yazna/panel/osd.lua).
+# Do not bind them here, a key can only belong to one program.
 
-bindsym XF86MonBrightnessUp exec --no-startup-id ~/.config/i3/brightness.sh up && ~/.config/eww/scripts/brightness-popup.sh
-bindsym XF86MonBrightnessDown exec --no-startup-id ~/.config/i3/brightness.sh down && ~/.config/eww/scripts/brightness-popup.sh
-
-# is used in the bar {} block below.
-font terminess:monospace 9
-
-# is used in the bar {} block below.
 font terminess:monospace 9
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
@@ -111,10 +97,10 @@ bindsym $mod+Shift+f exec dolphin
 bindsym $mod+b exec firefox
 
 # start powermenu
-bindsym $mod+Shift+e exec ~/.config/rofi/powermenu/type-5/powermenu.sh
+bindsym $mod+Shift+e exec --no-startup-id yazna msg power
 
-# start wpg
-bindsym $mod+Shift+b exec ~/.config/rofi/wpg-select.sh
+# wallpaper picker
+bindsym $mod+Shift+b exec --no-startup-id yazna msg wallpaper
 
 # Full screenshot
 bindsym --release Print exec scrot ~/Pictures/Screenshots/screenshot_%Y%m%d_%H%M%S.png
@@ -203,7 +189,7 @@ bindsym $mod+Shift+9 move container to workspace $ws9
 bindsym $mod+Shift+0 move container to workspace $ws10
 
 # reload the configuration file
-bindsym $mod+Shift+c reload
+bindsym $mod+Mod1+r reload
 
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $mod+Shift+r restart
@@ -237,20 +223,18 @@ bindsym $mod+r mode "resize"
 
 # Voice Control Mode
 mode "voice" {
-    bindsym Return mode "default"; exec --no-startup-id pkill -f bridge.sh; exec --no-startup-id pkill voicewm; exec --no-startup-id dunstctl close 999
-    bindsym Escape mode "default"; exec --no-startup-id pkill -f bridge.sh; exec --no-startup-id pkill voicewm; exec --no-startup-id dunstctl close 999
+    bindsym Return mode "default"; exec --no-startup-id ~/.config/i3/voice.sh stop
+    bindsym Escape mode "default"; exec --no-startup-id ~/.config/i3/voice.sh stop
 }
 
 # Trigger untuk masuk mode (Mod+M)
-bindsym $mod+m mode "voice"; exec --no-startup-id ~/.config/eww/scripts/bridge.sh
+bindsym $mod+m mode "voice"; exec --no-startup-id ~/.config/i3/voice.sh start
 
 # Set screen timeout
 exec --no-startup-id xset s 600 600
 
 # Auto lock dengan xss-lock
 exec --no-startup-id xss-lock -- lock
-
-exec --no-startup-id ~/m3-colors-switch.sh
 
 exec --no-startup-id kbuildsycoca6 --noincremental
 exec --no-startup-id /usr/bin/kded6
@@ -260,7 +244,8 @@ exec --no-startup-id joystickwake
 # Jalankan semua aplikasi autostart
 exec --no-startup-id dex --autostart --environment i3
 
-exec --no-startup-id m3wal $(readlink -f ~/.config/m3-colors/current_wallpaper)
+# Colors from the last wallpaper, with the last color engine (m3wal or warnaza)
+exec --no-startup-id ~/.config/i3/theme.sh
 
 # Autostart
 exec_always --no-startup-id ~/.config/i3/autostart.sh

@@ -1,0 +1,2 @@
+Material Symbols Rounded (Google), dan arch.svg dari Material Design Icons (Pictogrammers).
+Keduanya berlisensi Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
