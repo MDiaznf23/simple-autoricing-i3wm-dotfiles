@@ -1,13 +1,13 @@
--- panel/setelan.lua — jendela Settings: warna, bar, dock, pintasan, perilaku.   yazna msg settings
+-- panel/setelan.lua — jendela Settings: warna, bar, dock, pintasan, perilaku, pembaruan.   yazna msg settings
 -- Warna disimpan di config mesinnya sendiri (m3-colors.conf / warnaza.conf), workspace/dock/ikon di config-dotfiles, sisanya di ~/.local/state/yazna. Semua langsung berlaku.
 local y = yazna
 local T, U, B, D, L, S = require "tema", require "ui", require "tata", require "dotfiles", require "pilihan", require "pengaturan"
 local HOME = os.getenv("HOME")
 local CONF = { m3wal = HOME .. "/.config/m3-colors/m3-colors.conf", warnaza = HOME .. "/.config/warnaza/warnaza.conf" }
 local ENGINES = { { "m3wal", "Material You palette, calculated from the image" }, { "warnaza", "Only colors that really exist in the image" } }
-local TABS = { { "Appearance", "palette" }, { "Bar", "bar" }, { "Dock", "dock" }, { "Behavior", "tune" }, { "Shortcuts", "keyboard" }, { "About", "info" } }
+local TABS = { { "Appearance", "palette" }, { "Bar", "bar" }, { "Dock", "dock" }, { "Behavior", "tune" }, { "Shortcuts", "keyboard" }, { "Updates", "refresh" }, { "About", "info" } }
 local NOTE = { Appearance = "Color engine, font, and icons", Bar = "Style, position, modules, and the clock", Dock = "Your apps at the edge of the screen", Behavior = "Steps, night mode, and light or dark",
-  Shortcuts = "Keys for apps, windows, and workspaces", About = "What this desktop is made of" }
+  Shortcuts = "Keys for apps, windows, and workspaces", Updates = "New versions of this desktop", About = "What this desktop is made of" }
 
 -- tetap diingat saat Yazna memuat ulang, supaya jendela terbuka lagi dengan warna baru
 local keep = y.persist("settings-i3", { open = false, tab = "Appearance", busy = false, width = 640 }, { disk = false })      -- width: lebar isi, mengikuti jendelanya
@@ -309,6 +309,10 @@ function page.Shortcuts()
   return require("panel.pintasan").page(keep.width)
 end
 local version = y.state { i3 = "…" }
+local update = require "panel.pembaruan"
+update.recolor = function() apply() end
+update.visible = function() return keep.open and keep.tab == "Updates" end
+function page.Updates() return update.page(keep.width) end
 function page.About()
   if version.i3 == "…" then y.spawn("i3 --version", function(out) version.i3 = out:match("version (%S+)") or "Unknown" end) end
   local function fact(k, v) return y.row { U.note(k, 12, { grow = 1 }), U.text(v, 12, { weight = "bold", max_width = 320 }) } end
@@ -347,5 +351,9 @@ window = y.window { title = "Settings", class = "yazna-settings", width = 900, h
         y.scroll { grow = 1, padding = { 0, 12, 0, 0 }, children = function() local _ = s.rev; return { page[keep.tab]() } end } } } }
   end }
 if keep.open then window:open() end
-y.on("settings", function() if window.is_open then window:close() else window:open() end end)
+-- yazna msg settings Updates: langsung ke tab itu
+y.on("settings", function(tab)
+  if tab and page[tab] then keep.tab = tab; if not window.is_open then window:open() end
+  elseif window.is_open then window:close() else window:open() end
+end)
 return { open = function(tab) if tab then keep.tab = tab end; if not window.is_open then window:open() end end }

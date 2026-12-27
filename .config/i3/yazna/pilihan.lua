@@ -12,5 +12,6 @@ return yazna.persist("look-i3", {
   clock_custom = "%A %d %b",     -- dipakai saat "custom", format strftime
   clock_mark = "line",           -- batas jam dan tanggal: "line", "dot", "none"
   clock_date_first = false,
+  updates = true,                -- periksa pembaruan dotfiles sehari sekali
   night = 3400,                  -- suhu night mode (Kelvin)
 })

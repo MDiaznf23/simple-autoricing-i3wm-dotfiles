@@ -47,6 +47,7 @@ Make the same pictures with your own wallpapers: `Screenshot/showcase.sh first.j
 - **Persistent Workspaces** - Always visible in the bar, does not modify i3 behavior
 - **Settings** - Four bar styles, drag-and-drop bar modules, dock position and size, color engine and variants, clock format, corner radius for panels and windows, icon theme, and more
 - **Shortcut Editor** - Add, change, or remove i3 shortcuts from Settings, checked by i3 before they are saved
+- **Updates in Settings** - One click, your own changes are kept
 - **Integrated Dock & Start Menu** - Bottom dock linked to start menu, manage dock apps without touching config files
 
 ---
@@ -144,6 +145,23 @@ Its config, templates, and hooks are in `~/.config/warnaza/`.
 ### Shortcuts
 
 Open **Settings > Shortcuts**, or press `Super + Shift + h` and click a shortcut. Changes go to `~/.config/i3/config`, and the previous version stays in `config.bak`.
+
+### Updates
+
+Open **Settings > Updates** and click **Update**. There is no need to clone the repository again.
+
+- Files you never touched are replaced, files you edited are merged. Shortcuts, bar layout, and colors stay.
+- If the update needs new packages, a terminal opens first and asks for your password.
+- A backup is made before every update. **Undo last update** restores it.
+- The desktop looks for a new version once a day and tells you with a notification. You can turn that off in the same tab.
+
+From a terminal:
+
+```bash
+~/.config/i3/update.sh check    # look for a newer version
+~/.config/i3/update.sh apply    # install it
+~/.config/i3/update.sh undo     # go back
+```
 
 ### m3wal Config
 

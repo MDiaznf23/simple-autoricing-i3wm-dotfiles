@@ -1,0 +1,12 @@
+# Packages from the AUR. A minimum version also works: yazna>=0.4.15
+# When the desktop needs a newer Yazna, raise the number and Settings > Updates installs it first.
+yazna>=0.4.15
+m3wal
+warnaza
+ttf-jetbrains-mono-nerd
+ttf-iosevka-nerd
+ttf-twemoji
+ueberzugpp
+qt5ct-kde
+qt6ct-kde
+mpd-mpris

@@ -1,0 +1,10 @@
+# Packages from the official repositories, installed by install.sh.
+# Added one here? Settings > Updates offers to install it on existing setups too.
+xorg-server xorg-xrdb xorg-xset xorg-setxkbmap
+i3-wm alacritty pcmanfm picom feh scrot xclip dex xss-lock
+brightnessctl firefox dolphin lm_sensors imagemagick xsettingsd
+python python-pip python-pipx lxsession fish redshift gpick libnotify networkmanager bluez libpulse librsvg pciutils
+jq bc curl git rsync fastfetch cava tex-gyre-fonts kde-cli-tools konsole archlinux-xdg-menu python-dbus
+xdg-desktop-portal-gtk gsettings-desktop-schemas
+noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra
+ttf-jetbrains-mono inter-font ttf-fira-code ttf-dejavu ttf-liberation ttf-font-awesome

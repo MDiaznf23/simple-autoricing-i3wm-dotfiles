@@ -45,24 +45,16 @@ if ! command -v yay &>/dev/null && ! command -v paru &>/dev/null; then
 fi
 AUR_HELPER=$(command -v yay || command -v paru)
 
-sudo pacman -S --needed --noconfirm \
-    xorg-server xorg-xrdb xorg-xset xorg-setxkbmap \
-    i3-wm alacritty pcmanfm picom feh scrot xclip dex xss-lock \
-    brightnessctl firefox dolphin lm_sensors imagemagick xsettingsd \
-    python python-pip python-pipx lxsession fish redshift gpick libnotify networkmanager bluez libpulse librsvg pciutils \
-    jq bc curl rsync fastfetch cava tex-gyre-fonts kde-cli-tools konsole archlinux-xdg-menu python-dbus \
-    xdg-desktop-portal-gtk gsettings-desktop-schemas
-
-sudo pacman -S --needed --noconfirm \
-    noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra \
-    ttf-jetbrains-mono inter-font ttf-fira-code ttf-dejavu \
-    ttf-liberation ttf-font-awesome
+# The lists are in packages/, Settings > Updates reads them too
+list() { grep -v '^#' "packages/$1.txt" | tr ' ' '\n' | grep .; }
+# shellcheck disable=SC2046
+sudo pacman -S --needed --noconfirm $(list arch)
 
 # The desktop does not work without these
 $AUR_HELPER -S --needed --noconfirm yazna m3wal
 
 # Nice to have: one that fails to build does not stop the installation
-for pkg in warnaza ttf-jetbrains-mono-nerd ttf-iosevka-nerd ttf-twemoji ueberzugpp qt5ct-kde qt6ct-kde mpd-mpris; do
+for pkg in $(list aur | sed 's/[<>=].*//' | grep -vx -e yazna -e m3wal); do
     $AUR_HELPER -S --needed --noconfirm "$pkg" || warning "Could not install $pkg, skipped"
 done
 success "Packages installed"
@@ -120,6 +112,9 @@ if ! grep -q "fish_add_path.*\.local/bin" ~/.config/fish/config.fish 2>/dev/null
     echo 'fish_add_path ~/.local/bin' >> ~/.config/fish/config.fish
 fi
 success "Default shell changed to fish"
+
+# Remember this version, so Settings > Updates can tell your changes from ours
+~/.config/i3/update.sh seed "$PWD" || warning "Could not record the version, updates will work it out later"
 
 # ── First theme ─────────────────────────────────────────────────────────────
 title "Applying the first theme"
