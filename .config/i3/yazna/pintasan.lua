@@ -13,7 +13,7 @@ K.OWN = {
   { "Media player", "yazna msg media", "music" }, { "Wallpaper picker", "yazna msg wallpaper", "wallpaper" }, { "Settings", "yazna msg settings", "gear" }, { "Power menu", "yazna msg power", "power" },
   { "Keyboard shortcuts", "yazna msg help", "keyboard" }, { "Do not disturb", "yazna msg dnd", "bell-off" }, { "Lock screen", "lock", "lock" },
   { "Screenshot", "scrot ~/Pictures/Screenshots/screenshot_%Y%m%d_%H%M%S.png", "monitor" }, { "Screenshot an area", "scrot -s ~/Pictures/Screenshots/screenshot_%Y%m%d_%H%M%S.png", "monitor" },
-  { "Copy an area", "scrot -s /tmp/screenshot.png && xclip -selection clipboard -t image/png -i /tmp/screenshot.png", "monitor" },
+  { "Copy an area", "scrot -s -o /tmp/screenshot.png && xclip -selection clipboard -t image/png -i /tmp/screenshot.png", "monitor" },
   { "Next workspace", "yazna msg workspace next", "arrow-down", "Workspaces" }, { "Previous workspace", "yazna msg workspace prev", "arrow-up", "Workspaces" } }
 K.ACTIONS = { { "Close window", "kill" }, { "Fullscreen", "fullscreen toggle" }, { "Float or tile window", "floating toggle" }, { "Keep window on every workspace", "sticky toggle" },
   { "Last used workspace", "workspace back_and_forth" }, { "Hide window", "move scratchpad" }, { "Show hidden window", "scratchpad show" },
