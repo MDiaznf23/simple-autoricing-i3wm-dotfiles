@@ -310,6 +310,20 @@ m3wal $(find ~/Pictures/Wallpapers -type f | shuf -n1) --full
 
 ---
 
+## Support this project
+
+These dotfiles are free and open source. If they make your desktop nicer, you can buy the developer a coffee ☕
+
+[![PayPal](https://img.shields.io/badge/PayPal-mdiaznf23-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/paypalme/mdiaznf23)
+[![Trakteer](https://img.shields.io/badge/Trakteer-mdiaznf23-BE1E2D?style=for-the-badge)](https://trakteer.id/mdiaznf23)
+
+- **PayPal** — for supporters outside Indonesia.
+- **Trakteer** — for supporters in Indonesia (QRIS, e-wallets, bank transfer).
+
+Other kinds of support mean a lot too: star ⭐ this repo, report bugs in [Issues](https://github.com/MDiaznf23/simple-autoricing-i3wm-dotfiles/issues), or send a pull request.
+
+---
+
 ## Links
 
 - [GitHub Issues](https://github.com/MDiaznf23/simple-autoricing-i3wm-dotfiles/issues)
